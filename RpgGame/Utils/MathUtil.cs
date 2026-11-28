@@ -1,10 +1,12 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace RpgGame.Utils
 {
-    internal class MathUtil
+    public static class MathUtil
     {
+        public static int RoundHalfUp(double value)
+        {
+            return (int)Math.Round(value, MidpointRounding.AwayFromZero);
+        }
     }
 }

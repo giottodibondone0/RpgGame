@@ -4,7 +4,24 @@ using System.Text;
 
 namespace RpgGame.Models
 {
-    internal class Enums
+    public enum DamageType
     {
+        None,
+        Physical,
+        Magical
+    }
+
+    public enum TargetType
+    {
+        Single,
+        All,
+        Self
+    }
+
+    public enum PotionType
+    {
+        None,
+        Health,
+        Mana
     }
 }
