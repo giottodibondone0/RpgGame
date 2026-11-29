@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using RpgGame.Utils;
 
 namespace RpgGame.Models
@@ -30,7 +31,10 @@ namespace RpgGame.Models
             MagicalDefense = magicalDefense;
         }
 
-        public bool IsAlive() => Hp > 0;
+        public bool IsAlive()
+        {
+            return Hp > 0;
+        }
 
         public int DamageTaken(int amount)
         {
@@ -40,6 +44,8 @@ namespace RpgGame.Models
 
         public int Heal(int amount)
         {
+            if (amount <= 0)
+                return 0;
             int previousHp = Hp;
             Hp = Math.Min(MaxHp, Hp + amount);
             return Hp - previousHp;

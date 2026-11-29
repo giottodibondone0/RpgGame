@@ -67,7 +67,7 @@ namespace RpgGame.Models
 
                 foreach (Character target in targets)
                 {
-                    target.TakeHit(attackValue, skill.Multiplier, skill.DamageType);
+                    target.TakeHit(attackValue, skill.Multiplier, skill.DamageType, skill.IgnoreDefense);
                 }
             }
 
@@ -169,6 +169,8 @@ namespace RpgGame.Models
 
         public void DrainMana(int amount)
         {
+            if (amount <= 0)
+                return;
             Mana = Math.Max(0, Mana - amount);
         }
     }
