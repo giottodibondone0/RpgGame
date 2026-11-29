@@ -236,6 +236,7 @@ namespace RpgGame.UI
             Console.WriteLine("|             CONGRATULATIONS! YOU WON!              |");
             Console.WriteLine("+====================================================+");
             Console.ResetColor();
+            WaitForKey();
         }
 
         public static void ShowGameOver()
@@ -246,6 +247,7 @@ namespace RpgGame.UI
             Console.WriteLine("|                     GAME OVER                      |");
             Console.WriteLine("+====================================================+");
             Console.ResetColor();
+            WaitForKey();
         }
 
         // دالة بسيطة بترسم شريط الدم والمانا بـ for loop
