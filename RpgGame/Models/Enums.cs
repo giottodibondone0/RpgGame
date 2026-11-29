@@ -4,9 +4,14 @@ using System.Text;
 
 namespace RpgGame.Models
 {
-    public enum DamageType
+    public enum WeaknessType
     {
         None,
+        Physical,
+        Magical
+    }
+    public enum DamageType
+    {
         Physical,
         Magical
     }

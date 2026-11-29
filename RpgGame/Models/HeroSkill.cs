@@ -11,7 +11,6 @@ namespace RpgGame.Models
         public double HealPercent { get; }
         public bool PowerFromDefense { get; }
 
-        public double IgnoreDefense { get; }
 
         public HeroSkill(
             string name,
@@ -20,15 +19,13 @@ namespace RpgGame.Models
             int manaCost,
             TargetType targetType,
             double healPercent = 0,
-            bool powerFromDefense = false,
-            double ignoreDefense = 0)
+            bool powerFromDefense = false)
             : base(name, damageType, multiplier)
         {
             ManaCost = manaCost;
             TargetType = targetType;
             HealPercent = healPercent;
             PowerFromDefense = powerFromDefense;
-            IgnoreDefense = ignoreDefense;
         }
     }
 }

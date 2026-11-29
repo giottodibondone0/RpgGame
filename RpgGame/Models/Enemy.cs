@@ -6,7 +6,7 @@ namespace RpgGame.Models
 {
     public class Enemy : Character
     {
-        public DamageType Weakness { get; }
+        public WeaknessType Weakness { get; }
         public DamageType AttackType { get; }
         public int XpReward { get; }
         public bool IsBoss { get; }
@@ -21,7 +21,7 @@ namespace RpgGame.Models
             int magicalAttack,
             int physicalDefense,
             int magicalDefense,
-            DamageType weakness,
+            WeaknessType weakness,
             DamageType attackType,
             int xpReward,
             Random random,
@@ -48,12 +48,10 @@ namespace RpgGame.Models
 
         public override double WeaknessMultiplier(DamageType type)
         {
-            if (Weakness != DamageType.None && type == Weakness)
-            {
-                return 1.25;
-            }
+            bool isWeak = (Weakness == WeaknessType.Physical && type == DamageType.Physical)
+                       || (Weakness == WeaknessType.Magical && type == DamageType.Magical);
 
-            return 1.0;
+            return isWeak ? 1.25 : 1.0;
         }
         public PotionType RollPotionDrop()
         {

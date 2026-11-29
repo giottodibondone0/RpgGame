@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using System.Collections.Generic;
 using RpgGame.Utils;
 
@@ -50,6 +51,17 @@ namespace RpgGame.Models
                 return false;
 
             HeroSkill skill = Skills[index];
+
+            if (skill.TargetType == TargetType.Self)
+            {
+                if (Hp >= MaxHp)
+                    return false;        
+            }
+            else if (targets == null || !targets.Any())
+            {
+                return false;            
+            }
+
             if (Mana < skill.ManaCost)
                 return false;
 
@@ -67,7 +79,7 @@ namespace RpgGame.Models
 
                 foreach (Character target in targets)
                 {
-                    target.TakeHit(attackValue, skill.Multiplier, skill.DamageType, skill.IgnoreDefense);
+                    target.TakeHit(attackValue, skill.Multiplier, skill.DamageType);
                 }
             }
 
@@ -78,7 +90,7 @@ namespace RpgGame.Models
         {
             if (kind == PotionType.Health)
             {
-                if (HealthPotions <= 0)
+                if (HealthPotions <= 0 || Hp >= MaxHp)
                     return false;
 
                 HealthPotions--;
@@ -88,7 +100,7 @@ namespace RpgGame.Models
 
             if (kind == PotionType.Mana)
             {
-                if (ManaPotions <= 0)
+                if (ManaPotions <= 0 || Mana >= MaxMana)
                     return false;
 
                 ManaPotions--;
