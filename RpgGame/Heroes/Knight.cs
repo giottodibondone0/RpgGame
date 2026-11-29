@@ -9,7 +9,7 @@ namespace RpgGame.Heroes
         {
             Skills.Add(new HeroSkill("Power Slash", DamageType.Physical, 1.4, 15, TargetType.Single));
             Skills.Add(new HeroSkill("Sword Sweep", DamageType.Physical, 1.0, 22, TargetType.All));
-            Skills.Add(new HeroSkill("Second Wind", DamageType.None, 0, 18, TargetType.Self, healPercent: 0.25));
+            Skills.Add(new HeroSkill("Second Wind", DamageType.Physical, 0, 18, TargetType.Self, healPercent: 0.25));
         }
     }
 }
