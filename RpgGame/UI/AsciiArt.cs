@@ -6,16 +6,21 @@ namespace RpgGame.UI
     {
         public static void ShowGameTitle()
         {
-            Console.Title = "Acanthia";
-            Console.ForegroundColor = ConsoleColor.Yellow;
-            Console.WriteLine("=====================================================================");
-            Console.WriteLine(@"     _       ____      _      _   _   _____   _   _   ___      _     ");
-            Console.WriteLine(@"    / \     / ___|    / \    | \ | | |_   _| | | | | |_ _|    / \    ");
-            Console.WriteLine(@"   / _ \   | |       / _ \   |  \| |   | |   | |_| |  | |    / _ \   ");
-            Console.WriteLine(@"  / ___ \  | |___   / ___ \  | |\  |   | |   |  _  |  | |   / ___ \  ");
-            Console.WriteLine(@" /_/   \_\  \____| /_/   \_\ |_| \_|   |_|   |_| |_| |___| /_/   \_\ ");
-            Console.WriteLine("=====================================================================");
-            Console.ResetColor();
+            string[] logo = new string[]
+            {
+                @"     _       ____      _      _   _   _____   _   _   ___      _     ",
+                @"    / \     / ___|    / \    | \ | | |_   _| | | | | |_ _|    / \    ",
+                @"   / _ \   | |       / _ \   |  \| |   | |   | |_| |  | |    / _ \   ",
+                @"  / ___ \  | |___   / ___ \  | |\  |   | |   |  _  |  | |   / ___ \  ",
+                @" /_/   \_\  \____| /_/   \_\ |_| \_|   |_|   |_| |_| |___| /_/   \_\ "
+            };
+
+            string rule = new string('=', 69);
+
+            Ui.Center(rule, ConsoleColor.DarkYellow);
+            Ui.CenterBlock(logo, ConsoleColor.Yellow);
+            Ui.Center(rule, ConsoleColor.DarkYellow);
+            Ui.Center("-- A Text RPG Adventure --", ConsoleColor.DarkGray);
         }
 
         public static string[] GetHeroArt(string heroName)
