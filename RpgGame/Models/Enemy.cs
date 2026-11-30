@@ -86,7 +86,7 @@ namespace RpgGame.Models
                         }
                     }
 
-                    if (lowestHpEnemy != null)
+                    if (lowestHpEnemy != null)  
                     {
                         lowestHpEnemy.Heal(Skill.HealFlat);
                     }
