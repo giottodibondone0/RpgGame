@@ -39,7 +39,6 @@ namespace RpgGame.Managers
                             break;
                         }
 
-                        // استرجاع 40% بين الراوندات العادية
                         if (j < level.Rounds.Count - 1)
                         {
                             hero.Recover(0.40);
@@ -51,7 +50,6 @@ namespace RpgGame.Managers
                     if (isGameOver)
                         break;
 
-                    // استرجاع 100% بعد هزيمة البوص
                     hero.Recover(1.0);
                     GameRenderer.ShowMessage("\nBoss Defeated! Full HP and Mana restored (100%)!");
                     GameRenderer.WaitForKey();

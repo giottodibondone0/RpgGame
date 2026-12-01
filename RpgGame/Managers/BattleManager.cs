@@ -16,19 +16,15 @@ namespace RpgGame.Managers
             {
                 GameRenderer.ShowBattleStatus(hero, enemies);
 
-                // 1. دور البطل
                 HeroTurn(hero, enemies);
 
-                // 2. ندي XP وبوشنز عن أي وحش مات
                 CheckRewards(hero, enemies);
 
-                // لو كل الوحوش ماتوا نخرج من المعركة فوراً
                 if (!round.HasAliveEnemies())
                 {
                     break;
                 }
 
-                // 3. دور الوحوش الأحياء
                 EnemiesTurn(hero, enemies);
 
                 GameRenderer.WaitForKey();
@@ -48,7 +44,6 @@ namespace RpgGame.Managers
 
                 if (choice == 1)
                 {
-                    // هجوم عادي
                     Enemy target = ChooseAliveEnemy(enemies);
                     int hpBefore = target.Hp;
                     hero.BasicAttack(target);
@@ -59,12 +54,10 @@ namespace RpgGame.Managers
                 }
                 else if (choice == 2)
                 {
-                    // استخدام مهارة
                     turnFinished = HandleSkill(hero, enemies);
                 }
                 else if (choice == 3)
                 {
-                    // استخدام بوشن
                     turnFinished = HandlePotion(hero);
                 }
             }
@@ -77,7 +70,7 @@ namespace RpgGame.Managers
 
             if (choice == 0)
             {
-                return false; // رجوع للقائمة
+                return false; 
             }
 
             int skillIndex = choice - 1;
