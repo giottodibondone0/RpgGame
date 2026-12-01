@@ -4,7 +4,6 @@ namespace RpgGame.Story
 {
     public static class EnemySkills
     {
-        // Level 1 - Goblin Camp
         public static EnemySkill QuickStab { get; } =
             new EnemySkill("Quick Stab", DamageType.Physical, 1.3);
 
@@ -20,7 +19,13 @@ namespace RpgGame.Story
         public static EnemySkill ChiefSmash { get; } =
             new EnemySkill("Chief Smash", DamageType.Physical, 1.4);
 
-        // Level 2 - Skeleton Crypt
+
+
+
+
+
+
+
         public static EnemySkill BoneSlash { get; } =
             new EnemySkill("Bone Slash", DamageType.Physical, 1.3);
 
@@ -33,7 +38,13 @@ namespace RpgGame.Story
         public static EnemySkill SoulDrain { get; } =
             new EnemySkill("Soul Drain", DamageType.Magical, 1.3, 0, 0, 15);
 
-        // Level 3 - Orc Stronghold
+
+
+
+
+
+
+
         public static EnemySkill HeavyCleave { get; } =
             new EnemySkill("Heavy Cleave", DamageType.Physical, 1.3);
 
@@ -46,7 +57,14 @@ namespace RpgGame.Story
         public static EnemySkill CrushingBlow { get; } =
             new EnemySkill("Crushing Blow", DamageType.Physical, 1.4, 0.30);
 
-        // Level 4 - Shadow Forest
+
+
+
+
+
+
+
+
         public static EnemySkill Ambush { get; } =
             new EnemySkill("Ambush", DamageType.Physical, 1.4);
 
@@ -56,7 +74,12 @@ namespace RpgGame.Story
         public static EnemySkill EclipseStrike { get; } =
             new EnemySkill("Eclipse Strike", DamageType.Physical, 1.0, 0, 0, 0, 0, true);
 
-        // Level 5 - The Abyss
+
+
+
+
+
+
         public static EnemySkill IronStrike { get; } =
             new EnemySkill("Iron Strike", DamageType.Physical, 1.4);
 
